@@ -1,0 +1,225 @@
+:root {
+    --bg-color-main: #0a0e17;
+    --bg-color-darker: #05070a;
+    --accent-color: #00f0ff;
+    --accent-hover: #00c3d0;
+    --accent-glow: rgba(0, 240, 255, 0.4);
+    --secondary-color: #64748b;
+    --glass-bg: rgba(16, 24, 39, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+body {
+    background-color: var(--bg-color-main);
+    color: #e2e8f0;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Base Fonts */
+.font-orbitron { font-family: 'Orbitron', sans-serif; }
+.font-inter { font-family: 'Inter', sans-serif; }
+.font-code { font-family: 'Fira Code', monospace; }
+.tracking-wide { letter-spacing: 0.05em; }
+.letter-spacing-1 { letter-spacing: 1px; }
+.text-xs { font-size: 0.7rem; }
+
+/* Custom Text Colors */
+.text-accent { color: var(--accent-color) !important; }
+.btn-accent { 
+    background-color: var(--accent-color); 
+    color: #000; 
+}
+.btn-accent:hover { 
+    background-color: var(--accent-hover); 
+    color: #000;
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+.btn-outline-accent {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+.btn-outline-accent:hover {
+    background-color: var(--accent-color);
+    color: #000;
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+.bg-darker { background-color: var(--bg-color-darker) !important; }
+
+/* Background Animation */
+.bg-animated {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    background: 
+        radial-gradient(circle at 15% 50%, rgba(0, 240, 255, 0.03), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.03), transparent 25%);
+    background-size: cover;
+}
+
+/* Glassmorphism */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border) !important;
+}
+.glass-nav {
+    background: rgba(10, 14, 23, 0.85);
+    backdrop-filter: blur(10px);
+}
+
+/* Custom Inputs */
+.glow-input .form-control:focus {
+    background-color: var(--bg-color-darker);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 0.25rem var(--accent-glow);
+    color: #fff;
+}
+.output-box {
+    min-height: 100px;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+    transition: all 0.3s ease;
+}
+
+/* Architecture Flow / Round Logic */
+.operations-grid {
+    height: 80px;
+    margin-top: 20px;
+}
+.op-icon {
+    width: 45px;
+    height: 45px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+    transition: all 0.2s ease;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+.op-icon.active {
+    color: var(--accent-color);
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 0 15px var(--accent-glow);
+    transform: scale(1.1);
+}
+.param-box {
+    transition: all 0.3s ease;
+}
+.param-box.updating {
+    background-color: var(--accent-color) !important;
+    color: #000 !important;
+    box-shadow: 0 0 15px var(--accent-glow);
+    border-color: var(--accent-color) !important;
+    transform: scale(1.05);
+}
+
+/* Status Badges */
+.status-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+.pulse-badge .status-dot {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(25, 135, 84, 0.7); }
+    70% { box-shadow: 0 0 0 6px rgba(25, 135, 84, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(25, 135, 84, 0); }
+}
+
+/* Shield Icon Glow */
+.shield-icon.glow i {
+    filter: drop-shadow(0 0 8px var(--accent-glow));
+}
+
+/* Network Simulation */
+.network-simulation-wrapper {
+    position: relative;
+    padding: 20px 0;
+    margin-top: 10px;
+}
+.network-track {
+    position: absolute;
+    top: 50%;
+    left: 40px;
+    right: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(13,202,240,0.5) 0%, rgba(100,116,139,0.5) 50%, rgba(25,135,84,0.5) 100%);
+    transform: translateY(-50%);
+    z-index: 1;
+}
+.network-track::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: scanLine 3s linear infinite;
+}
+@keyframes scanLine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.node-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    background: var(--bg-color-main);
+    transition: all 0.3s ease;
+    z-index: 2;
+    position: relative;
+}
+.node-icon.active {
+    box-shadow: 0 0 20px currentColor;
+    transform: scale(1.1);
+}
+
+.data-packet {
+    position: absolute;
+    top: 50%;
+    left: 40px; /* Maps to Sensor node pos */
+    width: 30px;
+    height: 30px;
+    background: var(--accent-color);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    opacity: 0;
+    box-shadow: 0 0 15px var(--accent-color);
+    transition: left 1s linear, background-color 0.3s, opacity 0.3s;
+}
+.data-packet.transmitting {
+    opacity: 1;
+}
+.data-packet.encrypted {
+    background: #ffc107;
+    box-shadow: 0 0 15px #ffc107;
+}
+.data-packet.decrypted {
+    background: #198754;
+    box-shadow: 0 0 15px #198754;
+}
